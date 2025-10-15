@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liste des projets</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background: #f9fafb;
+      color: #333;
+    }
+    h1 {
+      margin-bottom: 1rem;
+      color: #2d3748;
+    }
+    a.button-create {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: #38a169;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    a.button-create:hover {
+      background-color: #2f855a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background-color: #edf2f7;
+      font-weight: 600;
+    }
+    tr:hover {
+      background-color: #f7fafc;
+    }
+    td a {
+      color: #3182ce;
+      text-decoration: none;
+      margin-right: 0.5rem;
+    }
+    td a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Liste des Projets</h1>
+
+<a th:href="@{/admin/project/create}" class="button-create">➕ Créer un nouveau projet</a>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Titre</th>
+    <th>Description</th>
+    <th>Type</th>
+    <th>Statut</th>
+    <th>Conseiller</th>
+    <th>Créé par</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="projet : ${projets}">
+    <td th:text="${projet.id}">1</td>
+    <td th:text="${projet.titre}">Titre</td>
+    <td th:text="${projet.description}">Description</td>
+    <td th:text="${projet.typeProjet}">Type</td>
+    <td th:text="${projet.statut}">Statut</td>
+    <td th:text="${projet.conseiller?.nom}">Conseiller</td>
+    <td th:text="${projet.createdBy?.nom}">Créé par</td>
+    <td>
+      <a th:href="@{|/admin/project/edit/${projet.id}|}">✏️ Modifier</a>
+      |
+      <a th:href="@{|/admin/project/delete/${projet.id}|}" onclick="return confirm('Confirmer la suppression ?')">🗑️ Supprimer</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

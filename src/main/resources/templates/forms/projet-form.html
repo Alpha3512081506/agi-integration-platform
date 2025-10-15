@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Formulaire Projet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+
+<div class="bg-white p-8 rounded shadow-md w-full max-w-3xl">
+
+    <form th:action="@{/admin/project/save}" th:object="${projectIG}" method="post">
+        <h1 class="text-3xl font-semibold mb-6 text-green-700"
+            th:text="${#fields.hasErrors()} ? 'Corrigez les erreurs' : 'Formulaire Projet'">Formulaire Projet</h1>
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="mb-4">
+            <label for="titre" class="block text-gray-700 font-medium mb-1">Titre :</label>
+            <input type="text" id="titre" th:field="*{titre}" required
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+            <p th:if="${#fields.hasErrors('titre')}" th:errors="*{titre}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="description" class="block text-gray-700 font-medium mb-1">Description :</label>
+            <textarea id="description" th:field="*{description}"
+                      class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" rows="4"></textarea>
+            <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="typeProjet" class="block text-gray-700 font-medium mb-1">Type de projet :</label>
+            <input type="text" id="typeProjet" th:field="*{typeProjet}"
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+            <p th:if="${#fields.hasErrors('typeProjet')}" th:errors="*{typeProjet}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="statut" class="block text-gray-700 font-medium mb-1">Statut :</label>
+            <input type="text" id="statut" th:field="*{statut}"
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+            <p th:if="${#fields.hasErrors('statut')}" th:errors="*{statut}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="niveauEtudes" class="block text-gray-700 font-medium mb-1">Niveau d'études :</label>
+            <input type="text" id="niveauEtudes" th:field="*{niveauEtudes}"
+                   class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+            <p th:if="${#fields.hasErrors('niveauEtudes')}" th:errors="*{niveauEtudes}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="objectifs" class="block text-gray-700 font-medium mb-1">Objectifs :</label>
+            <textarea id="objectifs" th:field="*{objectifs}"
+                      class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" rows="3"></textarea>
+            <p th:if="${#fields.hasErrors('objectifs')}" th:errors="*{objectifs}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="besoinsIdentifies" class="block text-gray-700 font-medium mb-1">Besoins identifiés :</label>
+            <textarea id="besoinsIdentifies" th:field="*{besoinsIdentifies}"
+                      class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" rows="3"></textarea>
+            <p th:if="${#fields.hasErrors('besoinsIdentifies')}" th:errors="*{besoinsIdentifies}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mb-4">
+            <div>
+                <label for="dateDebut" class="block text-gray-700 font-medium mb-1">Date début :</label>
+                <input type="date" id="dateDebut" th:field="*{dateDebut}"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                <p th:if="${#fields.hasErrors('dateDebut')}" th:errors="*{dateDebut}" class="text-red-600 text-sm mt-1"></p>
+            </div>
+            <div>
+                <label for="dateFinPrevue" class="block text-gray-700 font-medium mb-1">Date fin prévue :</label>
+                <input type="date" id="dateFinPrevue" th:field="*{dateFinPrevue}"
+                       class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" />
+                <p th:if="${#fields.hasErrors('dateFinPrevue')}" th:errors="*{dateFinPrevue}" class="text-red-600 text-sm mt-1"></p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="createdBy" class="block text-gray-700 font-medium mb-1">Créé par :</label>
+            <select id="createdBy" th:field="*{createdBy}"
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.nom + ' ' + user.prenom}"></option>
+            </select>
+            <p th:if="${#fields.hasErrors('createdBy')}" th:errors="*{createdBy}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-4">
+            <label for="conseiller" class="block text-gray-700 font-medium mb-1">Conseiller :</label>
+            <select id="conseiller" th:field="*{conseiller}"
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.nom + ' ' + user.prenom}"></option>
+            </select>
+            <p th:if="${#fields.hasErrors('conseiller')}" th:errors="*{conseiller}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-6">
+            <label for="appUser" class="block text-gray-700 font-medium mb-1">Bénéficiaire :</label>
+            <select id="appUser" th:field="*{beneficiaire}"
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.nom + ' ' + user.prenom}"></option>
+            </select>
+            <p th:if="${#fields.hasErrors('beneficiaire')}" th:errors="*{beneficiaire}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div>
+            <button type="submit"
+                    class="w-full bg-green-600 text-white font-semibold py-3 rounded hover:bg-green-700 transition">
+                💾 Enregistrer
+            </button>
+        </div>
+    </form>
+
+    <p class="mt-6 text-center">
+        <a th:href="@{/admin/project/list}" class="text-green-600 hover:underline">🔙 Retour à la liste</a>
+    </p>
+</div>
+
+</body>
+</html>

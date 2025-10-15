@@ -1,0 +1,19 @@
+<!-- templates/galerie.html -->
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie - AGI</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container my-4">
+    <h2>Galerie Photos</h2>
+    <div class="row">
+        <div class="col-6 col-md-3 mb-3" th:each="img : ${galeries}">
+            <img th:src="@{${img.url}}" class="img-fluid rounded shadow-sm" alt="Image">
+        </div>
+    </div>
+</div>
+</body>
+</html>

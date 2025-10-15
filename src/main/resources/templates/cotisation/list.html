@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste Cotisations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold mb-6 text-green-700">Liste des Cotisations</h1>
+
+    <table class="w-full table-auto border-collapse border border-gray-300">
+        <thead>
+        <tr class="bg-gray-200">
+            <th class="border p-2">ID</th>
+            <th class="border p-2">Montant</th>
+            <th class="border p-2">Date</th>
+            <th class="border p-2">Utilisateur</th>
+            <th class="border p-2">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${cotisations}">
+            <td class="border p-2" th:text="${c.id}">1</td>
+            <td class="border p-2" th:text="${c.montant}">100.0</td>
+            <td class="border p-2" th:text="${c.datePaiement}">2025-07-01</td>
+            <td class="border p-2" th:text="${c.appUser != null ? c.appUser.username : '—'}"></td>
+            <td class="border p-2">
+                <a th:href="@{'/admin/cotisations/edit/' + ${c.id}}" class="text-blue-600 hover:underline mr-2">Modifier</a>
+                <a th:href="@{'/admin/cotisations/delete/' + ${c.id}}" class="text-red-600 hover:underline">Supprimer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-4 text-right">
+        <a href="/admin/cotisations/create" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Ajouter Cotisation</a>
+    </div>
+</div>
+</body>
+</html>

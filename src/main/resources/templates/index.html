@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGI Arcobaleno</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- lightGallery CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.8.0/css/lightgallery-bundle.min.css" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Navigation -->
+<nav class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center space-x-6">
+                <a href="/" class="text-green-700 font-bold text-xl">AGI Arcobaleno</a>
+                <a th:href="@{/}" class="text-gray-700 hover:text-green-700 text-sm font-medium">Accueil</a>
+                <a th:href="@{/admin/articles/actualite}" class="text-gray-700 hover:text-green-700 text-sm font-medium">Actualités</a>
+                <a th:href="@{/services}" class="text-gray-700 hover:text-green-700 text-sm font-medium">Services</a>
+                <a th:href="@{/admin/galerie/}" class="text-gray-700 hover:text-green-700 text-sm font-medium">Galerie</a>
+                <a th:href="@{/contact}" class="text-gray-700 hover:text-green-700 text-sm font-medium">Contact</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="?lang=fr"><img src="/images/france.png" alt="FR" class="w-6 h-6"></a>
+                <a href="?lang=it"><img src="/images/italie.png" alt="IT" class="w-6 h-6"></a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- banner image -->
+<section class="relative h-[80vh] flex flex-col justify-center items-center text-center px-4 pt-24 text-white overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <div class="swiper heroSwiper h-full w-full">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img th:src="@{/images/image4.jpeg}" alt="Image 3" class="absolute inset-0 w-full h-full object-cover object-center" />
+                </div>
+                <div class="swiper-slide">
+                    <img th:src="@{/images/image11.jpeg}" alt="Image 1" class="absolute inset-0 w-full h-full object-cover object-center" />
+                </div>
+                <div class="swiper-slide">
+                    <img th:src="@{/images/image6.jpeg}" alt="Image 2" class="absolute inset-0 w-full h-full object-cover object-center" />
+                </div>
+
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    </div>
+    <div class="relative z-10">
+        <h1 class="text-4xl md:text-6xl font-bold" th:text="#{hero.title}">Bienvenue à AGI Arcobaleno</h1>
+        <p class="mt-4 text-lg md:text-xl max-w-xl" th:text="#{hero.subtitle}">Pour une intégration harmonieuse des Guinéens et Italiens en Piémont.</p>
+        <a href="#about" class="mt-6 px-6 py-3 bg-white text-green-700 rounded-full font-semibold shadow hover:scale-105 transition" th:text="#{hero.button}">Découvrir notre mission</a>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-16 px-4 max-w-5xl mx-auto text-center">
+    <h2 class="text-3xl font-bold text-gray-800 mb-4" th:text="#{about.title}">Qui sommes-nous ?</h2>
+    <p class="text-gray-600 leading-relaxed" th:text="#{about.description}">
+        L'AGI est une association créée pour accompagner les Guinéens et Italiens dans leur parcours d'intégration sociale, éducative et professionnelle.
+    </p>
+</section>
+
+<!-- Actualités -->
+<section id="actualites" class="bg-gray-100 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl font-bold mb-8 text-center" th:text="#{news.title}">Actualités</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div th:each="article : ${articles}" class="bg-white rounded-xl shadow p-4">
+                <img th:src="@{${article.imageIllustration}}" class="rounded-xl h-40 w-full object-cover mb-4" alt=""/>
+                <h3 th:text="${article.titre}" class="font-semibold text-lg mb-2"></h3>
+                <p th:text="${#strings.abbreviate(article.contenu, 100)}" class="text-gray-600 text-sm"></p>
+                <a th:href="@{'/articles/' + ${article.id}}" class="text-green-700 mt-2 inline-block font-medium" th:text="#{news.readMore}">Lire plus</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl font-bold mb-8 text-center" th:text="#{services.title}">Nos Services</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div th:each="service : ${services}" class="p-6 border rounded-xl shadow hover:shadow-lg">
+                <h3 class="text-xl font-semibold text-green-700 mb-2" th:text="${service.nom}"></h3>
+                <p class="text-gray-600 text-sm" th:text="${service.description}"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="galeries" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 text-green-700" th:text="#{gallery.title}">Nos Rencontres</h2>
+
+        <div th:each="galerie, iStat : ${galeries}" class="mb-16">
+            <h3 class="text-2xl font-semibold mb-2 text-gray-700" th:text="${galerie.titre}">Titre</h3>
+            <p class="text-gray-600 mb-6" th:text="${galerie.description}">Description</p>
+
+            <div th:attr="id='swiper__' + ${iStat.index}" class="swiper mySwiper rounded-xl overflow-hidden shadow-xl bg-white p-4">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" th:each="image : ${galerie.images}">
+                        <a th:href="@{${image.url}}" th:data-sub-html="'<h4>' + ${image.alt} + '</h4>'">
+                            <img th:src="@{${image.url}}"
+                                 th:alt="${image.alt ?: 'Image'}"
+                                 class="w-full h-64 object-cover rounded-lg transition duration-300 hover:scale-105 cursor-zoom-in"
+                                 loading="lazy" />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+
+                <!-- Pagination -->
+                <div class="swiper-pagination mt-4"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ambassade -->
+<section id="contact" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-8 text-gray-800" th:text="#{embassy.title}">Informations Ambassade</h2>
+        <div th:if="${not #lists.isEmpty(ambassade)}">
+            <div th:each="amb : ${ambassade}" class="mb-8 p-6 bg-gray-50 rounded-lg shadow-md text-left">
+                <h3 class="text-2xl font-semibold mb-2 text-blue-700" th:text="${amb.nom}">Nom de l’ambassade</h3>
+                <p class="text-gray-700"><strong>Adresse :</strong> <span th:text="${amb.address}"></span></p>
+                <p class="text-gray-700"><strong>Téléphone :</strong> <span th:text="${amb.telephone}"></span></p>
+                <p class="text-gray-700"><strong>Email :</strong> <span th:text="${amb.email}"></span></p>
+                <p class="text-gray-700"><strong>Site Web :</strong> <a th:href="${amb.siteWeb}" class="text-blue-500 underline" target="_blank" th:text="${amb.siteWeb}"></a></p>
+                <p class="text-gray-700"><strong>Heures d'ouverture :</strong> <span th:text="${amb.heuresOuverture}"></span></p>
+                <p class="text-gray-600 mt-2" th:text="${amb.description}"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appel à l'action -->
+<section class="bg-green-700 text-white py-12 text-center">
+    <h3 class="text-2xl font-semibold" th:text="#{cta.title}">Rejoignez l'AGI dès aujourd’hui !</h3>
+    <a href="/contact" class="mt-4 inline-block bg-white text-green-700 px-6 py-3 rounded-full font-bold shadow hover:scale-105 transition" th:text="#{cta.button}">Adhérer / Nous Contacter</a>
+</section>
+
+<!-- Pied de page -->
+<footer class="bg-gray-800 text-white py-6 text-center text-sm">
+    &copy; 2025 AGI Arcobaleno. <span th:text="#{footer.rights}">Tous droits réservés.</span>
+</footer>
+
+
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- lightGallery JS -->
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.8.0/lightgallery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.8.0/plugins/zoom/lg-zoom.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.8.0/plugins/thumbnail/lg-thumbnail.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Swiper par galerie
+        document.querySelectorAll('.mySwiper').forEach((swiperEl) => {
+            new Swiper(swiperEl, {
+                loop: true,
+                spaceBetween: 20,
+                centeredSlides: true,
+                zoom: true,
+                navigation: {
+                    nextEl: swiperEl.querySelector('.swiper-button-next'),
+                    prevEl: swiperEl.querySelector('.swiper-button-prev')
+                },
+                pagination: {
+                    el: swiperEl.querySelector('.swiper-pagination'),
+                    clickable: true
+                },
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false
+                },
+                speed: 700,
+                breakpoints: {
+                    640: { slidesPerView: 1 },
+                    768: { slidesPerView: 2 },
+                    1024: { slidesPerView: 3 }
+                }
+            });
+
+            // lightGallery sur le container Swiper
+            lightGallery(swiperEl, {
+                selector: 'a',
+                plugins: [lgZoom, lgThumbnail],
+                thumbnail: true,
+                zoom: true,
+                download: false,
+                getCaptionFromTitleOrAlt: false
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

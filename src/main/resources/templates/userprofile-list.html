@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Liste des profils utilisateurs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 min-h-screen">
+
+<div class="max-w-5xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-3xl font-bold mb-6 text-green-700">Liste des profils utilisateurs</h1>
+
+    <div class="mb-4">
+        <a th:href="@{/admin/user-profiles/create}"
+           class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+            Créer un nouveau profil
+        </a>
+    </div>
+
+    <table class="min-w-full border border-gray-300 rounded overflow-hidden">
+        <thead class="bg-green-600 text-white">
+        <tr>
+            <th class="px-4 py-2 text-left">ID</th>
+            <th class="px-4 py-2 text-left">Utilisateur</th>
+            <th class="px-4 py-2 text-left">Niveau d'études</th>
+            <th class="px-4 py-2 text-left">Statut</th>
+            <th class="px-4 py-2 text-left">Métier</th>
+            <th class="px-4 py-2 text-left">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="profile : ${profiles}" class="border-b border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-2" th:text="${profile.id}">1</td>
+            <td class="px-4 py-2" th:text="${profile.user.username}">username</td>
+            <td class="px-4 py-2" th:text="${profile.niveauEtudes}">Master</td>
+            <td class="px-4 py-2" th:text="${profile.statut}">Actif</td>
+            <td class="px-4 py-2" th:text="${profile.metier}">Développeur</td>
+            <td class="px-4 py-2">
+                <a th:href="@{'/admin/user-profiles/edit/' + ${profile.id}}" class="text-green-600 hover:underline">Modifier</a>
+                |
+                <a th:href="@{'/admin/user-profiles/delete/' + ${profile.id}}" class="text-red-600 hover:underline"
+                   onclick="return confirm('Voulez-vous vraiment supprimer ce profil ?');">Supprimer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="mt-6">
+        <a th:href="@{/admin/dashboard}" class="text-green-600 hover:underline">Retour au dashboard</a>
+    </p>
+</div>
+
+</body>
+</html>

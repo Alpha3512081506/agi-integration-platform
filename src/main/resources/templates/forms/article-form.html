@@ -1,0 +1,31 @@
+<!-- templates/article-form.html -->
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${article.id != null ? 'Modifier' : 'Créer'} + ' un Article'">Article</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="container py-4">
+    <h2 th:text="${article.id != null ? 'Modifier' : 'Créer'} + ' un article'"></h2>
+    <form th:action="@{/article/save}" th:object="${article}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label class="form-label">Titre</label>
+            <input type="text" th:field="*{titre}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contenu</label>
+            <textarea th:field="*{contenu}" class="form-control" rows="8" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a th:href="@{/actualite}" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

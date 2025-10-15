@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Liste des utilisateurs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 min-h-screen">
+<div class="max-w-5xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-3xl font-bold mb-6 text-green-700">Liste des utilisateurs</h1>
+
+    <div class="mb-4">
+        <a th:href="@{/admin/users/create}"
+           class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+            Créer un nouvel utilisateur
+        </a>
+    </div>
+
+    <table class="min-w-full border border-gray-300 rounded overflow-hidden">
+        <thead class="bg-green-600 text-white">
+        <tr>
+            <th class="px-4 py-2 text-left">ID</th>
+            <th class="px-4 py-2 text-left">Nom d'utilisateur</th>
+            <th class="px-4 py-2 text-left">Rôles</th>
+            <th class="px-4 py-2 text-left">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:each="user : ${users}" class="border-b border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-2">
+                <a th:href="@{'/admin/users/view/' + ${user.id}}" th:text="${user.id}" class="hover:underline text-blue-600">1</a>
+            </td>
+            <td class="px-4 py-2">
+                <a th:href="@{'/admin/users/view/' + ${user.id}}" th:text="${user.username}" class="hover:underline text-blue-600">admin</a>
+            </td>
+            <td class="px-4 py-2">
+                <a th:href="@{'/admin/users/view/' + ${user.id}}">
+            <span th:each="role : ${user.roles}"
+                  th:text="${role.name}"
+                  class="inline-block bg-green-200 text-green-800 rounded px-2 py-1 text-xs mr-1 mb-1"></span>
+                </a>
+            </td>
+            <td class="px-4 py-2">
+                <a th:href="@{'/admin/users/edit/' + ${user.id}}" class="text-green-600 hover:underline">Modifier</a>
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    <p class="mt-6">
+        <a th:href="@{/admin/dashboard}" class="text-green-600 hover:underline">Retour au dashboard</a>
+    </p>
+</div>
+</body>
+</html>

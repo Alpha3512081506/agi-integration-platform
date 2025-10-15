@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${galerie.titre}">Galerie</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        .swiper-slide img {
+            max-height: 500px;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-2" th:text="${galerie.titre}">Titre</h1>
+    <p class="mb-6 text-gray-600" th:text="${galerie.description}">Description</p>
+
+    <div class="swiper mySwiper rounded-lg shadow-lg">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide" th:each="image : ${galerie.images}">
+                <img th:src="@{${image.url}}" th:alt="${image.alt}" class="w-full h-auto rounded" />
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    const swiper = new Swiper(".mySwiper", {
+        loop: true,
+        pagination: {
+            el: ".swiper-pagination",
+        },
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+
+    // Optional zoom effect
+    document.querySelectorAll(".swiper-slide img").forEach(img => {
+        img.addEventListener("click", () => {
+            img.classList.toggle("scale-150");
+            img.classList.toggle("z-50");
+        });
+    });
+</script>
+
+</body>
+</html>

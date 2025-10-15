@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Cotisation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-md mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-xl font-bold mb-4"
+        th:text="${cotisation.id != null} ? 'Modifier Cotisation' : 'Nouvelle Cotisation'">
+        Nouvelle Cotisation
+    </h1>
+
+    <form th:action="@{/admin/cotisations/save}" th:object="${cotisation}" method="post" class="space-y-4">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div>
+            <label for="montant" class="block text-gray-700">Montant</label>
+            <input type="number" th:field="*{montant}" step="0.01"
+                   class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <div>
+            <label for="datePaiement" class="block text-gray-700">Date de paiement</label>
+            <input type="date" th:field="*{datePaiement}"
+                   class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <div>
+            <label for="moyenPaiement" class="block text-gray-700">Moyen de paiement</label>
+            <input type="text" th:field="*{moyenPaiement}"
+                   class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <div>
+            <label for="motifDePaiement" class="block text-gray-700">Motif</label>
+            <input type="text" th:field="*{motifDePaiement}"
+                   class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-green-500"/>
+        </div>
+
+        <div>
+            <label for="appUser" class="block text-gray-700">Utilisateur</label>
+            <select th:field="*{appUser}"
+                    class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-green-500">
+                <option value="" disabled>-- Sélectionnez un utilisateur --</option>
+                <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.username}"
+                        th:selected="${cotisation.appUser != null} ? ${u.id} == ${cotisation.appUser.id} : false">
+                </option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit"
+                    class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">
+                Enregistrer
+            </button>
+        </div>
+    </form>
+
+    <div class="mt-4 text-center">
+        <a th:href="@{/admin/cotisations}" class="text-green-600 hover:underline">Retour à la liste</a>
+    </div>
+</div>
+
+</body>
+</html>

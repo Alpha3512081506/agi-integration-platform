@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de l'utilisateur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 min-h-screen">
+
+<div class="max-w-5xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold text-green-700 mb-4">
+        Utilisateur :
+        <span th:if="${user != null}" th:text="${user.username}">Nom</span>
+        <span th:if="${user == null}" class="text-red-600">Utilisateur introuvable</span>
+    </h1>
+
+    <!-- Onglets -->
+    <div class="mb-6 border-b border-gray-200" th:if="${user != null}">
+        <nav class="flex flex-wrap space-x-4">
+            <button class="tab-btn border-b-2 py-2 px-4 text-gray-600 hover:text-green-600 hover:border-green-600 active"
+                    onclick="showTab('details')">Détails</button>
+            <button class="tab-btn border-b-2 py-2 px-4 text-gray-600 hover:text-green-600 hover:border-green-600"
+                    onclick="showTab('profile')">Profil</button>
+            <button class="tab-btn border-b-2 py-2 px-4 text-gray-600 hover:text-green-600 hover:border-green-600"
+                    onclick="showTab('projets')">Projets</button>
+            <button class="tab-btn border-b-2 py-2 px-4 text-gray-600 hover:text-green-600 hover:border-green-600"
+                    onclick="showTab('cotisations')">Cotisations</button>
+        </nav>
+    </div>
+
+    <!-- Onglet Détails -->
+    <div id="details" class="tab-content" th:if="${user != null}">
+        <h2 class="text-lg font-semibold mb-2">Informations utilisateur</h2>
+        <p th:if="${user.email != null}"><strong>Email :</strong> <span th:text="${user.email}">email</span></p>
+        <p th:if="${user.roles != null}">
+            <strong>Rôles :</strong>
+            <span th:each="role : ${user.roles}" th:text="${role.name}" class="inline-block bg-gray-200 px-2 py-1 mr-1 rounded text-sm text-gray-700"></span>
+        </p>
+        <p th:if="${user.prenom != null}"><strong>Prénom :</strong> <span th:text="${user.prenom}">prenom</span></p>
+    </div>
+
+    <!-- Onglet Profil -->
+    <div id="profile" class="tab-content hidden">
+        <h2 class="text-lg font-semibold mb-2">Profil utilisateur</h2>
+
+        <div th:if="${profile != null}">
+            <p th:if="${profile.metier != null}"><strong>Métier :</strong> <span th:text="${profile.metier}">Dev</span></p>
+            <p th:if="${profile.niveauEtudes != null}"><strong>Niveau d'études :</strong> <span th:text="${profile.niveauEtudes}">Bac+5</span></p>
+            <p th:if="${profile.statut != null}"><strong>Statut :</strong> <span th:text="${profile.statut}">Actif</span></p>
+            <p th:if="${profile.bio != null}"><strong>Bio :</strong> <span th:text="${profile.bio}">...</span></p>
+        </div>
+
+        <p th:if="${profile == null}" class="text-gray-500 italic">Aucun profil renseigné.</p>
+    </div>
+
+    <!-- Onglet Projets -->
+    <div id="projets" class="tab-content hidden">
+        <h2 class="text-lg font-semibold mb-2">Projets</h2>
+        <ul th:if="${projets == null || #lists.isEmpty(projets)}" class="text-gray-500 italic">Aucun projet.</ul>
+        <ul th:if="${projets != null}" th:each="projet : ${projets}" class="list-disc list-inside">
+            <li>
+                <strong th:text="${projet.titre}">Nom</strong>
+                <span th:if="${projet.description != null}"> - <span th:text="${projet.description}">desc</span>
+                </span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Onglet Cotisations -->
+    <div id="cotisations" class="tab-content hidden">
+        <h2 class="text-lg font-semibold mb-2">Cotisations</h2>
+        <div th:if="${cotisations == null || #lists.isEmpty(cotisations)}" class="text-gray-500 italic">Aucune cotisation.</div>
+        <table th:if="${cotisations != null && !#lists.isEmpty(cotisations)}" class="w-full border">
+            <thead class="bg-gray-100">
+            <tr>
+                <th class="px-4 py-2 border">Date</th>
+                <th class="px-4 py-2 border">Montant</th>
+                <th class="px-4 py-2 border">Motif</th>
+                <th class="px-4 py-2 border">Moyen</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cotisation : ${cotisations}">
+                <td class="border px-4 py-2" th:text="${cotisation.datePaiement}">2025-07-10</td>
+                <td class="border px-4 py-2" th:text="${cotisation.montant != null ? cotisation.montant + ' €' : '-'}">100€</td>
+                <td class="border px-4 py-2" th:text="${cotisation.motifDePaiement}">Adhésion</td>
+                <td class="border px-4 py-2" th:text="${cotisation.moyenPaiement}">Carte</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- JS Tabs -->
+<script>
+    function showTab(id) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('text-green-600', 'border-green-600'));
+        document.getElementById(id).classList.remove('hidden');
+        event.target.classList.add('text-green-600', 'border-green-600');
+    }
+    document.addEventListener("DOMContentLoaded", () => showTab('details'));
+</script>
+
+</body>
+</html>

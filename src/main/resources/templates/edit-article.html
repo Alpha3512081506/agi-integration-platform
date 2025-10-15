@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier l'article</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 py-10 px-4">
+
+<div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-xl">
+    <h1 class="text-3xl font-bold text-green-700 mb-8 flex items-center gap-2">
+        ✏️ <span>Modifier l'article</span>
+    </h1>
+
+    <form th:action="@{'/admin/articles/edit/' + ${article.id}}" method="post" enctype="multipart/form-data" class="space-y-6">
+
+        <!-- Titre -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Titre</label>
+            <input type="text" name="titre" th:value="${article.titre}" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none shadow-sm" />
+        </div>
+
+        <!-- Auteur -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Auteur</label>
+            <input type="text" name="auteur" th:value="${article.auteur}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none shadow-sm" />
+        </div>
+
+        <!-- Catégorie
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+            <input type="text" name="categorie" th:value="${article.categorie}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none shadow-sm" />
+        </div>
+-->
+        <!-- Contenu -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Contenu</label>
+            <textarea name="contenu" rows="8" required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none shadow-sm resize-y"
+                      th:text="${article.contenu}"></textarea>
+        </div>
+
+        <!-- Image actuelle -->
+        <div th:if="${article.imageIllustration}">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Image actuelle</label>
+            <img th:src="@{${article.imageIllustration}}" alt="Image actuelle" class="w-40 rounded-lg shadow mb-3"/>
+        </div>
+
+        <!-- Changer l'image -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Changer l'image</label>
+            <input type="file" name="image" accept="image/*"
+                   class="w-full text-sm text-gray-700 border border-gray-300 rounded-xl px-4 py-2 bg-gray-50 shadow-sm
+                   file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold
+                   file:bg-green-600 file:text-white hover:file:bg-green-700" />
+        </div>
+
+        <!-- Bouton -->
+        <div class="text-right pt-4">
+            <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition">
+                💾 Enregistrer les modifications
+            </button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
